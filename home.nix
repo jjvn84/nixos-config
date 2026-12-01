@@ -81,6 +81,30 @@ in
     ANDROID_SDK_ROOT = "${globalAndroidEnv.androidsdk}/libexec/android-sdk";
   };
 
+  # The AVD lives in ~/.android/avd, which is runtime state and not managed by
+  # Nix, so recreate it automatically whenever it is missing.
+  home.activation.createAndroidAvd = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    AVD_NAME="Galaxy_A23"
+    AVDMANAGER="$(${pkgs.coreutils}/bin/ls ${globalAndroidEnv.androidsdk}/libexec/android-sdk/cmdline-tools/*/bin/avdmanager | ${pkgs.coreutils}/bin/head -n1)"
+
+    if ! "$AVDMANAGER" list avd -c | ${pkgs.gnugrep}/bin/grep -qx "$AVD_NAME"; then
+      echo "Creating Android AVD '$AVD_NAME'..."
+      echo "no" | "$AVDMANAGER" create avd \
+        -n "$AVD_NAME" \
+        -k "system-images;android-34;google_apis;x86_64" \
+        -d pixel_7a \
+        --sdcard 512M
+
+      # Galaxy A23-like screen: 6.6", 1080x2408, 400 dpi
+      ${pkgs.gnused}/bin/sed -i \
+        -e 's/^hw\.lcd\.width=.*/hw.lcd.width=1080/' \
+        -e 's/^hw\.lcd\.height=.*/hw.lcd.height=2408/' \
+        -e 's/^hw\.lcd\.density=.*/hw.lcd.density=400/' \
+        -e 's/^hw\.ramSize=.*/hw.ramSize=4G/' \
+        "$HOME/.android/avd/$AVD_NAME.avd/config.ini"
+    fi
+  '';
+
   # Install and configure git
   programs.git = {
     enable = true;
