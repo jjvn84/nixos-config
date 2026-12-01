@@ -86,6 +86,7 @@ in
   home.activation.createAndroidAvd = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     AVD_NAME="Galaxy_A23"
     AVDMANAGER="$(${pkgs.coreutils}/bin/ls ${globalAndroidEnv.androidsdk}/libexec/android-sdk/cmdline-tools/*/bin/avdmanager | ${pkgs.coreutils}/bin/head -n1)"
+    AVD_CONFIG="$HOME/.android/avd/$AVD_NAME.avd/config.ini"
 
     if ! "$AVDMANAGER" list avd -c | ${pkgs.gnugrep}/bin/grep -qx "$AVD_NAME"; then
       echo "Creating Android AVD '$AVD_NAME'..."
@@ -94,14 +95,21 @@ in
         -k "system-images;android-34;google_apis;x86_64" \
         -d pixel_7a \
         --sdcard 512M
+    fi
 
-      # Galaxy A23-like screen: 6.6", 1080x2408, 400 dpi
+    # Enforce the hardware profile on every activation, not just on creation.
+    # GPU mode is forced to "host": with the default "auto" the emulator
+    # blacklists the Mesa/i915 driver here and silently falls back to
+    # lavapipe + swANGLE (CPU rendering), which freezes on this 4-core CPU.
+    if [ -f "$AVD_CONFIG" ]; then
       ${pkgs.gnused}/bin/sed -i \
         -e 's/^hw\.lcd\.width=.*/hw.lcd.width=1080/' \
         -e 's/^hw\.lcd\.height=.*/hw.lcd.height=2408/' \
         -e 's/^hw\.lcd\.density=.*/hw.lcd.density=400/' \
         -e 's/^hw\.ramSize=.*/hw.ramSize=4G/' \
-        "$HOME/.android/avd/$AVD_NAME.avd/config.ini"
+        -e 's/^hw\.gpu\.enabled=.*/hw.gpu.enabled=yes/' \
+        -e 's/^hw\.gpu\.mode=.*/hw.gpu.mode=host/' \
+        "$AVD_CONFIG"
     fi
   '';
 
