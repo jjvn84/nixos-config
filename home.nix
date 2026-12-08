@@ -79,11 +79,19 @@ in
   home.sessionVariables = {
     ANDROID_HOME = "${globalAndroidEnv.androidsdk}/libexec/android-sdk";
     ANDROID_SDK_ROOT = "${globalAndroidEnv.androidsdk}/libexec/android-sdk";
+    JAVA_HOME = "${pkgs.jdk17.home}";
   };
 
   # The AVD lives in ~/.android/avd, which is runtime state and not managed by
   # Nix, so recreate it automatically whenever it is missing.
   home.activation.createAndroidAvd = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    # The activation service runs with a minimal PATH that lacks `which` and
+    # `awk`, so avdmanager's Java detection fails with "JAVA_HOME is not set"
+    # even though its wrapper puts java on PATH. Point it at the JDK and add
+    # gawk so its Java version check works too.
+    export JAVA_HOME="${pkgs.jdk17.home}"
+    export PATH="${pkgs.gawk}/bin:${pkgs.jdk17.home}/bin:$PATH"
+
     AVD_NAME="Galaxy_A23"
     AVDMANAGER="$(${pkgs.coreutils}/bin/ls ${globalAndroidEnv.androidsdk}/libexec/android-sdk/cmdline-tools/*/bin/avdmanager | ${pkgs.coreutils}/bin/head -n1)"
     AVD_CONFIG="$HOME/.android/avd/$AVD_NAME.avd/config.ini"
