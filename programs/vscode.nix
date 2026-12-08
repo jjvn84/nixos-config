@@ -85,6 +85,15 @@
       # at the x86_64 builds from Nix instead.
       "opentofu.languageServer.path" = "${pkgs.tofu-ls}/bin/tofu-ls";
       "opentofu.languageServer.tofu.path" = "${pkgs.opentofu}/bin/tofu";
+
+      # Language-scoped settings use "[<language id>]", not a dotted setting.
+      # This extension's language ids are `opentofu` (.tf/.tofu) and
+      # `opentofu-vars` (.tfvars); multiple language ids share one block.
+      "[opentofu][opentofu-vars]" = {
+        "editor.defaultFormatter" = "opentofu.vscode-opentofu";
+        "editor.formatOnSave" = true;
+        "editor.formatOnSaveMode" = "file";
+      };
     };
   };
 }
