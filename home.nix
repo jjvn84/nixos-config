@@ -67,7 +67,6 @@ in
 
     # Programming tools
     dioxus-cli # CLI tool for Dioxus, a Rust-based UI framework
-    direnv # Tool that allows you to automatically load and unload environment variables based on the current directory
     bruno # API client
     nil # LSP server for the nix language
     nixd # LSP server for the nix language
@@ -126,6 +125,19 @@ in
     enable = true;
     settings.user.name = "Juan Vásquez";
     settings.user.email = "jjvn84@gmail.com";
+    # A `nix develop`/direnv environment can export a NIX_SSL_CERT_FILE that
+    # points into /nix/store. If that store path is garbage-collected, git
+    # fails HTTPS remotes with "unable to get local issuer certificate (20)".
+    # Pin git to the stable system CA bundle so it keeps working regardless.
+    settings.http.sslCAInfo = "/etc/ssl/certs/ca-certificates.crt";
+  };
+
+  # Load `use flake` dev shells automatically. nix-direnv caches each shell and
+  # keeps it as a GC root, so `nix-collect-garbage` cannot delete the profile
+  # out from under a running editor or terminal.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 
   # Enable Nix Helper
