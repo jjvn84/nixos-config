@@ -5,14 +5,7 @@
     # Dconf editor
     dconf-editor
 
-    # Wallpaper changer
-    variety
-
     # Gnome Extensions
-    # gnomeExtensions.paperwm
-    gnomeExtensions.random-wallpaper
-    # gnomeExtensions.spotify-controls
-    # gnomeExtensions.tiling-shell
     gnomeExtensions.vitals
     gnomeExtensions.advanced-media-controller
 
@@ -47,10 +40,6 @@
         # Array of extension UUIDs you want to be turned on
         enabled-extensions = [
           "Vitals@CoreCoding.com"
-          "randomwallpaper@iflow.space"
-          # "tilingshell@ferrarodomenico.com"
-          # "paperwm@paperwm.github.com"
-          # "spotify-controls@Sonath21"
           "advanced-media-controller@sanjai.com"
         ];
 
@@ -71,15 +60,6 @@
         panel-position = "left";
       };
 
-      # Configure PaperWM
-      # "org/gnome/shell/extensions/paperwm" = {
-      #   horizontal-margin = 6;
-      #   selection-border-size = 6;
-      #   show-workspace-indicator = false;
-      #   vertical-margin = 6;
-      #   vertical-margin-bottom = 6;
-      #   window-gap = 6;
-      # };
     };
   };
 }
