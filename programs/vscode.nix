@@ -80,6 +80,16 @@
       "workbench.colorTheme" = "Dark Modern";
       "python.analysis.typeCheckingMode" = "standard";
 
+      # Use Clippy for Rust diagnostics so Clippy-only lints (for example
+      # `needless_range_loop`) appear in the editor, and include all targets.
+      "rust-analyzer.check.command" = "clippy";
+      "rust-analyzer.check.extraArgs" = [
+        "--all-targets"
+        "--"
+        "-D"
+        "warnings"
+      ];
+
       # The marketplace VSIX bundles an ARM64 `tofu-ls`, which fails on x86_64
       # with exit code 126 ("cannot execute binary file"). Point the extension
       # at the x86_64 builds from Nix instead.
