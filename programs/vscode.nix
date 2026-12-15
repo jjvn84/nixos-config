@@ -80,11 +80,10 @@
       "workbench.colorTheme" = "Dark Modern";
       "python.analysis.typeCheckingMode" = "standard";
 
-      # Use Clippy for Rust diagnostics so Clippy-only lints (for example
-      # `needless_range_loop`) appear in the editor, and include all targets.
+      # Use Clippy for Rust diagnostics so Clippy-only lints appear in the
+      # editor. rust-analyzer already passes `--all-targets`.
       "rust-analyzer.check.command" = "clippy";
       "rust-analyzer.check.extraArgs" = [
-        "--all-targets"
         "--"
         "-D"
         "warnings"
