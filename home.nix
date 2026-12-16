@@ -67,6 +67,7 @@ in
     librsvg # Library for rendering SVG files, useful for documentation and design work. Needed by LyX for rendering SVG images in documents.
 
     # Programming tools
+    gh # GitHub CLI
     dioxus-cli # CLI tool for Dioxus, a Rust-based UI framework
     bruno # API client
     nil # LSP server for the nix language
