@@ -26,6 +26,7 @@ in
   imports = [
     ./programs/gnome.nix
     ./programs/vscode.nix
+    ./programs/zed.nix
   ];
 
   home.username = "juan";
