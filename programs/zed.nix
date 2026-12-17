@@ -43,8 +43,8 @@
     ];
 
     userSettings = {
-      # Ease the transition from VS Code.
-      base_keymap = "VSCode";
+
+      base_keymap = "Zed";
 
       theme = {
         mode = "dark";
