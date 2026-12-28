@@ -54,11 +54,11 @@ in
     openvpn
     slack
     zoom-us
-    proton-vpn
+    # proton-vpn # Temporarily disabled due to build error
 
     # Office tools
     drawing
-    drawio
+    # drawio # Temporarily disabled due to build error
     calibre
     gnucash
     libreoffice
