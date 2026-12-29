@@ -9,65 +9,77 @@
       with pkgs.vscode-extensions;
       [
         # Container tools
-        ms-azuretools.vscode-docker
-        docker.docker
-        ms-azuretools.vscode-containers
+        ms-azuretools.vscode-docker # Docker container, image, and Compose management
+        docker.docker # Docker DX extension from Docker Inc.
+        ms-azuretools.vscode-containers # Container tools and views for Docker/Podman
+
         # General tools
-        fill-labs.dependi
-        usernamehw.errorlens
-        tamasfe.even-better-toml
-        mhutchie.git-graph
-        mechatroner.rainbow-csv
-        streetsidesoftware.code-spell-checker
+        fill-labs.dependi # Dependency version and update management
+        usernamehw.errorlens # Inline editor diagnostics (errors and warnings)
+        tamasfe.even-better-toml # TOML language support
+        mhutchie.git-graph # Git commit graph and repository history viewer
+        mechatroner.rainbow-csv # CSV/TSV syntax highlighting and querying
+        streetsidesoftware.code-spell-checker # Spell checker for code and comments
+
         # JavaScript
-        esbenp.prettier-vscode
+        esbenp.prettier-vscode # Prettier code formatter
+
         # Nix
-        jnoortheen.nix-ide
-        mkhl.direnv
-        arrterian.nix-env-selector
+        jnoortheen.nix-ide # Nix language support and tooling
+        mkhl.direnv # direnv integration
+        arrterian.nix-env-selector # Select Nix development environments
+
         # Python
-        ms-python.python
-        ms-python.vscode-pylance
-        ms-python.pylint
-        ms-python.debugpy
-        ms-toolsai.jupyter
-        ms-toolsai.jupyter-keymap
-        ms-toolsai.jupyter-renderers
+        ms-python.python # Python language support
+        ms-python.vscode-pylance # Pylance Python language server
+        ms-python.pylint # Pylint linter integration
+        ms-python.debugpy # Python debugger
+        ms-toolsai.jupyter # Jupyter notebook support
+        ms-toolsai.jupyter-keymap # Jupyter notebook keybindings
+        ms-toolsai.jupyter-renderers # Additional Jupyter output renderers
+
         # Remote tools
-        ms-vscode-remote.remote-ssh
-        ms-vscode-remote.remote-ssh-edit
-        ms-vscode.remote-explorer
+        ms-vscode-remote.remote-ssh # Remote development over SSH
+        ms-vscode-remote.remote-ssh-edit # Edit SSH configuration files from VS Code
+        ms-vscode.remote-explorer # View and manage remote connections
+
         # Rust
-        rust-lang.rust-analyzer
+        rust-lang.rust-analyzer # Rust language server and tooling
+
         # Viewers
-        ms-toolsai.datawrangler
+        ms-toolsai.datawrangler # Data viewer and wrangler for notebooks/datasets
       ]
       ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
         {
+          # Python auto-formatting with autopep8
           name = "autopep8";
           publisher = "ms-python";
           version = "2026.6.0";
           sha256 = "sha256-3n/SRVmaQ41F3291CFADj6oNf+zVnoN9ljmwy2DRfbU=";
         }
         {
+          # Dioxus framework tooling
           name = "dioxus";
           publisher = "dioxuslabs";
           version = "0.7.3";
           sha256 = "sha256-FwHjYjFy0Dk0i7G+Y8htwXKk2+lAqol2lTNkK4zzrd8=";
         }
         {
+          # OpenTofu language support
           name = "vscode-opentofu";
           publisher = "opentofu";
           version = "0.6.3";
           sha256 = "sha256-q1Em4j1vlwCKcoXWRUArVkGlAMIrGb9onJBWlUFjRgU=";
         }
         {
+          # Path autocompletion in editor inputs
           name = "path-autocomplete";
           publisher = "ionutvmi";
           version = "1.26.0";
           sha256 = "sha256-DVHAhQnc78yf1dwjmRxhWNYCsSiYlvJlmqhtO4jKofE=";
         }
         {
+          # SQLTools database client and query runner
           name = "sqltools";
           publisher = "mtxr";
           version = "0.28.6"; # Adjust version if a newer one is live

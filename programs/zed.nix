@@ -8,22 +8,22 @@
     # Extensions from https://zed.dev/extensions
     extensions = [
       # Container tools
-      "dockerfile"
-      "docker-compose"
+      "dockerfile" # Dockerfile syntax and language support
+      "docker-compose" # Docker Compose file support
 
       # General tools
-      "toml"
-      "cspell"
-      "rainbow-csv"
+      "toml" # TOML language support
+      "cspell" # Code spell checking
+      "rainbow-csv" # Rainbow syntax highlighting for CSV/TSV files
 
       # Nix
-      "nix"
+      "nix" # Nix language support
 
       # Infrastructure as code
-      "opentofu"
+      "opentofu" # OpenTofu language support
 
       # SQL
-      "sql"
+      "sql" # SQL language support
     ];
 
     # Tools made available to Zed (language servers, formatters, runtimes).

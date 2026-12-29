@@ -34,36 +34,36 @@ in
 
   home.packages = with pkgs; [
     # Android emulator
-    globalAndroidEnv.androidsdk
+    globalAndroidEnv.androidsdk # Android SDK including platform tools and emulator
     android-tools # Provides global command-line utilities like adb
 
     # Browsers
-    brave
-    google-chrome
+    brave # Privacy-focused web browser based on Chromium
+    google-chrome # Google's Chromium-based web browser
 
     # Database clients
-    dbeaver-bin
-    mongodb-compass
+    dbeaver-bin # Universal database GUI client
+    mongodb-compass # GUI client for MongoDB
 
     # Entertainment
-    spotify
-    guvcview
+    spotify # Music streaming service client
+    guvcview # Webcam viewer and recorder
 
     # Messaging and communication tools
-    discord
-    openvpn
-    slack
-    zoom-us
-    proton-vpn
+    discord # Voice, video, and text chat application
+    openvpn # OpenVPN client and server
+    slack # Team communication and collaboration platform
+    zoom-us # Video conferencing client
+    proton-vpn # Proton VPN client
 
     # Office tools
-    drawing
-    drawio
-    calibre
-    gnucash
-    libreoffice
-    lyx
-    texliveMedium
+    drawing # Simple drawing and image editing application
+    drawio # Diagramming and flowchart editor
+    calibre # E-book library manager and converter
+    gnucash # Personal and small-business accounting software
+    libreoffice # Open-source office suite (Writer, Calc, Impress, etc.)
+    lyx # LaTeX document processor with a graphical interface
+    texliveMedium # TeX Live distribution for LaTeX typesetting
     librsvg # Library for rendering SVG files, useful for documentation and design work. Needed by LyX for rendering SVG images in documents.
 
     # Programming tools
