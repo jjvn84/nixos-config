@@ -32,6 +32,7 @@
           "slack.desktop"
           "org.gnome.Calendar.desktop"
           "org.gnome.Nautilus.desktop"
+          "dev.zed.Zed.desktop"
           "code.desktop"
         ];
         # disable-user-extensions must be false to run external extensions
@@ -58,6 +59,14 @@
       "org/gnome/shell/extensions/advanced-media-controller" = {
         panel-index = 1;
         panel-position = "left";
+      };
+
+      # GnuCash: open account registers in the "Auto-split Ledger" view
+      # ("Libro General Auto-Desglosado") by default.
+      "org/gnucash/GnuCash/general/register" = {
+        default-style-ledger = false;
+        default-style-autoledger = true;
+        default-style-journal = false;
       };
 
     };
